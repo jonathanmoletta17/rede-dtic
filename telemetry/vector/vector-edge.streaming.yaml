@@ -1,0 +1,176 @@
+data_dir: /var/lib/vector
+
+api:
+  enabled: true
+  address: 0.0.0.0:8686
+
+sources:
+  flow_http:
+    type: http_server
+    address: 0.0.0.0:2021
+    path: /flow
+    framing:
+      method: bytes
+    decoding:
+      codec: json
+  dhcp_http:
+    type: http_server
+    address: 0.0.0.0:2025
+    path: /dhcp
+    framing:
+      method: bytes
+    decoding:
+      codec: json
+  dns_http:
+    type: http_server
+    address: 0.0.0.0:2026
+    path: /dns
+    framing:
+      method: bytes
+    decoding:
+      codec: json
+
+transforms:
+  flow_event:
+    type: remap
+    inputs: ["flow_http"]
+    source: |
+      if exists(.log) && is_object(.log) {
+        . = .log
+      }
+      .source_type = "flow"
+      .transport = "vector_redpanda"
+      .ingested_at = format_timestamp!(now(), format: "%+")
+  dhcp_event:
+    type: remap
+    inputs: ["dhcp_http"]
+    source: |
+      if exists(.log) && is_object(.log) {
+        . = .log
+      }
+      .source_type = "dhcp"
+      .transport = "vector_redpanda"
+      .ingested_at = format_timestamp!(now(), format: "%+")
+  dns_event:
+    type: remap
+    inputs: ["dns_http"]
+    source: |
+      if exists(.log) && is_object(.log) {
+        . = .log
+      }
+      .source_type = "dns"
+      .transport = "vector_redpanda"
+      .ingested_at = format_timestamp!(now(), format: "%+")
+
+sinks:
+  flow_to_dataprepper:
+    type: http
+    inputs: ["flow_event"]
+    uri: http://data-prepper:2021/flow
+    method: post
+    encoding:
+      codec: json
+  dhcp_to_dataprepper:
+    type: http
+    inputs: ["dhcp_event"]
+    uri: http://data-prepper:2025/dhcp
+    method: post
+    encoding:
+      codec: json
+  dns_to_dataprepper:
+    type: http
+    inputs: ["dns_event"]
+    uri: http://data-prepper:2026/dns
+    method: post
+    encoding:
+      codec: json
+  flow_raw_kafka:
+    type: kafka
+    inputs: ["flow_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.raw.flow
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"
+  flow_norm_kafka:
+    type: kafka
+    inputs: ["flow_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.norm.flow
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"
+  dhcp_raw_kafka:
+    type: kafka
+    inputs: ["dhcp_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.raw.dhcp
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"
+  dhcp_norm_kafka:
+    type: kafka
+    inputs: ["dhcp_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.norm.dhcp
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"
+  dns_raw_kafka:
+    type: kafka
+    inputs: ["dns_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.raw.dns
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"
+  dns_norm_kafka:
+    type: kafka
+    inputs: ["dns_event"]
+    bootstrap_servers: ${REDPANDA_BOOTSTRAP_SERVERS:-redpanda:9092}
+    topic: xdr.norm.dns
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    healthcheck:
+      enabled: false
+    librdkafka_options:
+      request.required.acks: "all"
+      enable.idempotence: "true"
+      compression.type: "lz4"

@@ -1,0 +1,39 @@
+{
+  "index_patterns": ["xdr-endpoint-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "source_type": { "type": "keyword" },
+        "tenant": { "type": "keyword" },
+        "site": { "type": "keyword" },
+        "segment": { "type": "keyword" },
+        "asset_key": { "type": "keyword" },
+        "identity_key": { "type": "keyword" },
+        "sensor_id": { "type": "keyword" },
+        "collector_id": { "type": "keyword" },
+        "event": {
+          "properties": {
+            "code": { "type": "keyword" },
+            "action": { "type": "keyword" }
+          }
+        },
+        "host": {
+          "properties": {
+            "name": { "type": "keyword" }
+          }
+        },
+        "user": {
+          "properties": {
+            "name": { "type": "keyword" }
+          }
+        }
+      }
+    }
+  },
+  "priority": 200
+}

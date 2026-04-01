@@ -1,0 +1,52 @@
+{
+  "host": "ppiratiniocidc01.ppiratini.intra.rs.gov.br",
+  "port": 636,
+  "use_ssl": true,
+  "start_tls": false,
+  "verify_tls": false,
+  "bind_mode": "anonymous",
+  "tenant": "dtic",
+  "base_dn": "DC=PPIRATINI,DC=INTRA,DC=RS,DC=GOV,DC=BR",
+  "group_base_dn": "DC=PPIRATINI,DC=INTRA,DC=RS,DC=GOV,DC=BR",
+  "root_dse": {
+    "default_naming_context": [
+      "DC=PPIRATINI,DC=INTRA,DC=RS,DC=GOV,DC=BR"
+    ],
+    "configuration_naming_context": [
+      "CN=Configuration,DC=INTRA,DC=RS,DC=GOV,DC=BR"
+    ],
+    "root_domain_naming_context": [
+      "DC=INTRA,DC=RS,DC=GOV,DC=BR"
+    ],
+    "dns_host_name": [
+      "PPIRATINIOCIDC01.PPIRATINI.INTRA.RS.GOV.BR"
+    ],
+    "supported_ldap_version": [
+      "3",
+      "2"
+    ]
+  },
+  "user_search_ok": false,
+  "user_search_result": {
+    "result": 1,
+    "description": "operationsError",
+    "dn": "",
+    "message": "000004DC: LdapErr: DSID-0C090D5C, comment: In order to perform this operation a successful bind must be completed on the connection., data 0, v4f7c\u0000",
+    "referrals": null,
+    "type": "searchResDone"
+  },
+  "user_sample_count": 0,
+  "user_samples": [],
+  "group_search_ok": false,
+  "group_search_result": {
+    "result": 1,
+    "description": "operationsError",
+    "dn": "",
+    "message": "000004DC: LdapErr: DSID-0C090D5C, comment: In order to perform this operation a successful bind must be completed on the connection., data 0, v4f7c\u0000",
+    "referrals": null,
+    "type": "searchResDone"
+  },
+  "group_sample_count": 0,
+  "group_samples": [],
+  "generated_at": "2026-03-17T17:48:21.541132+00:00"
+}

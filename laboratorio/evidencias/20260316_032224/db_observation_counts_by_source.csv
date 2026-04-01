@@ -1,0 +1,4 @@
+﻿source_type,total_observations,distinct_entities,unlinked_observations,last_observed_at
+dhcp,21089,339,0,2026-03-16 03:36:18+00
+dns,21091,341,0,2026-03-16 04:37:30+00
+flow,21067,316,0,2026-03-15 22:33:53.770005+00

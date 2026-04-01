@@ -1,0 +1,7 @@
+﻿source_type,environment,total_observations,distinct_assets,last_observed_at
+dhcp,lab,20345,337,2026-03-15 13:24:47+00
+dhcp,prod,744,316,2026-03-16 03:36:18+00
+dns,lab,20345,310,2026-03-15 13:24:47+00
+dns,prod,746,318,2026-03-16 04:37:30+00
+flow,lab,20346,310,2026-03-15 13:24:48+00
+flow,prod,721,313,2026-03-15 22:33:53.770005+00

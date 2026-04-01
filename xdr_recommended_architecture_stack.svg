@@ -1,0 +1,142 @@
+<svg width="100%" viewBox="0 0 680 700">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- ===== SOURCES ===== -->
+<!-- Network -->
+<g class="node c-teal" onclick="sendPrompt('Como implementar o ARP discovery com scapy e o TCP sweep async no XDR?')">
+  <rect x="55" y="20" width="130" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="120" y="41" text-anchor="middle" dominant-baseline="central">Network Scan</text>
+  <text class="ts" x="120" y="58" text-anchor="middle" dominant-baseline="central">scapy · asyncio</text>
+  <text class="ts" x="120" y="73" text-anchor="middle" dominant-baseline="central">easysnmp · impacket</text>
+</g>
+
+<!-- GLPI MySQL -->
+<g class="node c-blue" onclick="sendPrompt('Como fazer o sync do GLPI via MySQL direto com aiomysql no XDR? Qual query para buscar computers com IPs?')">
+  <rect x="200" y="20" width="130" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="265" y="41" text-anchor="middle" dominant-baseline="central">GLPI MySQL</text>
+  <text class="ts" x="265" y="58" text-anchor="middle" dominant-baseline="central">aiomysql (read-only)</text>
+  <text class="ts" x="265" y="73" text-anchor="middle" dominant-baseline="central">glpi2db · sisdb</text>
+</g>
+
+<!-- GLPI API -->
+<g class="node c-blue" onclick="sendPrompt('Como implementar o GLPI API REST connector com httpx no XDR? Como gerenciar a sessão e paginação por Range header?')">
+  <rect x="345" y="20" width="130" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="410" y="41" text-anchor="middle" dominant-baseline="central">GLPI API REST</text>
+  <text class="ts" x="410" y="58" text-anchor="middle" dominant-baseline="central">httpx async</text>
+  <text class="ts" x="410" y="73" text-anchor="middle" dominant-baseline="central">tickets · real-time</text>
+</g>
+
+<!-- AD -->
+<g class="node c-purple" onclick="sendPrompt('Como implementar o conector LDAP com ldap3 para Active Directory no XDR? Delta sync com uSNChanged?')">
+  <rect x="490" y="20" width="130" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="555" y="41" text-anchor="middle" dominant-baseline="central">Active Directory</text>
+  <text class="ts" x="555" y="58" text-anchor="middle" dominant-baseline="central">ldap3 · Syslog UDP</text>
+  <text class="ts" x="555" y="73" text-anchor="middle" dominant-baseline="central">delta sync uSNChanged</text>
+</g>
+
+<!-- Arrows to workers -->
+<line x1="120" y1="82" x2="120" y2="148" class="arr" marker-end="url(#arrow)" stroke="#1D9E75"/>
+<line x1="265" y1="82" x2="265" y2="148" class="arr" marker-end="url(#arrow)" stroke="#185FA5"/>
+<line x1="410" y1="82" x2="360" y2="148" class="arr" marker-end="url(#arrow)" stroke="#185FA5"/>
+<line x1="555" y1="82" x2="555" y2="148" class="arr" marker-end="url(#arrow)" stroke="#534AB7"/>
+
+<!-- ===== WORKERS ===== -->
+<!-- arq heavy jobs -->
+<g class="node c-amber" onclick="sendPrompt('Como configurar arq como async job queue no XDR? Como definir ScanWorker, GLPISync e LDAPSync?')">
+  <rect x="55" y="148" width="290" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="200" y="168" text-anchor="middle" dominant-baseline="central">arq (Redis queue) — tasks pesadas</text>
+  <text class="ts" x="200" y="185" text-anchor="middle" dominant-baseline="central">ScanWorker · GLPISync · LDAPSync</text>
+  <text class="ts" x="200" y="200" text-anchor="middle" dominant-baseline="central">retry automático · job tracking</text>
+</g>
+
+<!-- APScheduler light -->
+<g class="node c-amber" onclick="sendPrompt('Como configurar APScheduler dentro do FastAPI lifespan para Correlation, Alerts e Retention?')">
+  <rect x="360" y="148" width="260" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="490" y="168" text-anchor="middle" dominant-baseline="central">APScheduler — tasks leves</text>
+  <text class="ts" x="490" y="185" text-anchor="middle" dominant-baseline="central">Correlation (60s) · Alerts (60s)</text>
+  <text class="ts" x="490" y="200" text-anchor="middle" dominant-baseline="central">Retention (1h) · Syslog parser</text>
+</g>
+
+<!-- Arrows to processing -->
+<line x1="250" y1="210" x2="250" y2="268" class="arr" marker-end="url(#arrow)" stroke="var(--color-border-secondary)"/>
+<line x1="430" y1="210" x2="380" y2="268" class="arr" marker-end="url(#arrow)" stroke="var(--color-border-secondary)"/>
+
+<!-- ===== PROCESSING ===== -->
+<g class="node c-coral" onclick="sendPrompt('Como implementar a normalização e fingerprinting de assets no XDR? OUI lookup, device type inference, dedup por IP+hostname?')">
+  <rect x="55" y="268" width="190" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="150" y="288" text-anchor="middle" dominant-baseline="central">Normalização</text>
+  <text class="ts" x="150" y="305" text-anchor="middle" dominant-baseline="central">OUI · fingerprinting</text>
+  <text class="ts" x="150" y="320" text-anchor="middle" dominant-baseline="central">upsert · dedup</text>
+</g>
+
+<g class="node c-coral" onclick="sendPrompt('Como implementar a correlação asset-identity no XDR com ordem de precedência: hostname_exact, last_logon, glpi_user, dns?')">
+  <rect x="260" y="268" width="190" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="355" y="288" text-anchor="middle" dominant-baseline="central">Correlação</text>
+  <text class="ts" x="355" y="305" text-anchor="middle" dominant-baseline="central">hostname · last_logon</text>
+  <text class="ts" x="355" y="320" text-anchor="middle" dominant-baseline="central">glpi_user · confidence</text>
+</g>
+
+<!-- Security badge -->
+<g class="node c-red" onclick="sendPrompt('Como implementar a encriptação Fernet para credenciais no XDR? Como migrar as 3 credenciais de teste já no banco?')">
+  <rect x="465" y="268" width="155" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="542" y="288" text-anchor="middle" dominant-baseline="central">Segurança</text>
+  <text class="ts" x="542" y="305" text-anchor="middle" dominant-baseline="central">Fernet (cryptography)</text>
+  <text class="ts" x="542" y="320" text-anchor="middle" dominant-baseline="central">credentials em repouso</text>
+</g>
+
+<!-- Arrow processing to DB -->
+<line x1="310" y1="330" x2="310" y2="388" class="arr" marker-end="url(#arrow)" stroke="var(--color-border-secondary)"/>
+
+<!-- ===== PERSISTENCE ===== -->
+<g class="node c-gray" onclick="sendPrompt('Quais índices compostos criar nas tabelas xdr_event e xdr_alert? Como configurar particionamento mensal de xdr_event?')">
+  <rect x="55" y="388" width="560" height="62" rx="8" stroke-width="0.5"/>
+  <text class="th" x="335" y="408" text-anchor="middle" dominant-baseline="central">PostgreSQL 15 — 18 tabelas</text>
+  <text class="ts" x="335" y="425" text-anchor="middle" dominant-baseline="central">xdr_event particionada por mês · índices compostos (asset, identity, time)</text>
+  <text class="ts" x="335" y="440" text-anchor="middle" dominant-baseline="central">asyncpg driver · Alembic migrations</text>
+</g>
+
+<!-- Arrow to API -->
+<line x1="335" y1="450" x2="335" y2="498" class="arr" marker-end="url(#arrow)" stroke="var(--color-border-secondary)"/>
+
+<!-- ===== API + REDIS ===== -->
+<g class="node c-blue" onclick="sendPrompt('Como implementar SSE em FastAPI para streaming de alertas em tempo real no XDR?')">
+  <rect x="55" y="498" width="370" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="240" y="518" text-anchor="middle" dominant-baseline="central">FastAPI async — 22+ endpoints</text>
+  <text class="ts" x="240" y="536" text-anchor="middle" dominant-baseline="central">SSE /stream/alerts · JWT · cursor pagination</text>
+</g>
+
+<g class="node c-amber" onclick="sendPrompt('Como usar Redis tanto para arq job queue quanto para cache de dashboard KPIs no XDR?')">
+  <rect x="440" y="498" width="175" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="527" y="518" text-anchor="middle" dominant-baseline="central">Redis 7</text>
+  <text class="ts" x="527" y="536" text-anchor="middle" dominant-baseline="central">arq queue · KPI cache TTL 30s</text>
+</g>
+
+<!-- Arrow to Frontend -->
+<line x1="280" y1="550" x2="280" y2="598" class="arr" marker-end="url(#arrow)" stroke="var(--color-border-secondary)"/>
+
+<!-- ===== FRONTEND ===== -->
+<g class="node c-teal" onclick="sendPrompt('Como integrar EventSource SSE no React 19 para receber alertas em tempo real sem WebSocket?')">
+  <rect x="55" y="598" width="560" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="335" y="618" text-anchor="middle" dominant-baseline="central">React 19 + TailwindCSS 4 — 8 páginas + Scan Control</text>
+  <text class="ts" x="335" y="636" text-anchor="middle" dominant-baseline="central">SSE alerts · polling scan status · react-router-dom 7</text>
+</g>
+
+<!-- Layer labels -->
+<text class="ts" x="28" y="55" text-anchor="middle" transform="rotate(-90,28,55)" style="font-size:10px">Fontes</text>
+<text class="ts" x="28" y="182" text-anchor="middle" transform="rotate(-90,28,182)" style="font-size:10px">Workers</text>
+<text class="ts" x="28" y="300" text-anchor="middle" transform="rotate(-90,28,300)" style="font-size:10px">Process</text>
+<text class="ts" x="28" y="420" text-anchor="middle" transform="rotate(-90,28,420)" style="font-size:10px">DB</text>
+<text class="ts" x="28" y="525" text-anchor="middle" transform="rotate(-90,28,525)" style="font-size:10px">API</text>
+<text class="ts" x="28" y="625" text-anchor="middle" transform="rotate(-90,28,625)" style="font-size:10px">Frontend</text>
+
+<!-- Separator lines -->
+<line x1="40" y1="138" x2="640" y2="138" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="40" y1="258" x2="640" y2="258" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="40" y1="378" x2="640" y2="378" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="40" y1="488" x2="640" y2="488" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="40" y1="588" x2="640" y2="588" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="3 3"/>
+</svg>

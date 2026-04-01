@@ -1,0 +1,53 @@
+{
+  "index_patterns": ["xdr-dhcp-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "source_type": { "type": "keyword" },
+        "tenant": { "type": "keyword" },
+        "site": { "type": "keyword" },
+        "segment": { "type": "keyword" },
+        "sensor_id": { "type": "keyword" },
+        "collector_id": { "type": "keyword" },
+        "host": {
+          "properties": {
+            "name": { "type": "keyword" },
+            "mac": { "type": "keyword" }
+          }
+        },
+        "client": {
+          "properties": {
+            "ip": { "type": "ip" },
+            "mac": { "type": "keyword" }
+          }
+        },
+        "dhcp": {
+          "properties": {
+            "client": {
+              "properties": {
+                "ip": { "type": "ip" },
+                "mac": { "type": "keyword" }
+              }
+            },
+            "server": {
+              "properties": {
+                "ip": { "type": "ip" }
+              }
+            },
+            "relay": {
+              "properties": {
+                "ip": { "type": "ip" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "priority": 200
+}

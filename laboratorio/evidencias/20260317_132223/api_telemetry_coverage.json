@@ -1,0 +1,74 @@
+﻿{
+    "total_assets":  838,
+    "assets_with_signal_24h":  0,
+    "coverage_pct":  0.0,
+    "observed_assets_total":  14,
+    "observed_assets_with_signal_24h":  0,
+    "observed_only_assets":  0,
+    "matching_conflicts":  0,
+    "unclassified_assets":  521,
+    "classified_by_cidr_count":  317,
+    "classified_by_sensor_map_count":  0,
+    "classified_by_source_system_count":  0,
+    "environment_scope":  "prod",
+    "by_segment":  [
+                       {
+                           "segment":  "core",
+                           "total_assets":  317,
+                           "assets_with_signal_24h":  0,
+                           "coverage_pct":  0.0
+                       },
+                       {
+                           "segment":  "unknown",
+                           "total_assets":  521,
+                           "assets_with_signal_24h":  0,
+                           "coverage_pct":  0.0
+                       }
+                   ],
+    "gaps":  [
+                 {
+                     "segment":  "core",
+                     "total_assets":  317,
+                     "assets_without_signal":  317,
+                     "top_reasons":  [
+                                         {
+                                             "reason":  "sem_sinal",
+                                             "count":  317
+                                         }
+                                     ]
+                 },
+                 {
+                     "segment":  "unknown",
+                     "total_assets":  521,
+                     "assets_without_signal":  521,
+                     "top_reasons":  [
+                                         {
+                                             "reason":  "sem_sinal",
+                                             "count":  521
+                                         },
+                                         {
+                                             "reason":  "sem_contexto",
+                                             "count":  521
+                                         }
+                                     ]
+                 }
+             ],
+    "generated_at":  "2026-03-17T16:22:45.123590Z",
+    "inventory_base":  {
+                           "total_assets":  838,
+                           "assets_with_signal_24h":  0,
+                           "coverage_pct":  0.0
+                       },
+    "observed_base":  {
+                          "observed_assets_total":  14,
+                          "observed_assets_with_signal_24h":  0,
+                          "observed_only_assets":  0
+                      },
+    "classification":  {
+                           "matching_conflicts":  0,
+                           "unclassified_assets":  521,
+                           "classified_by_cidr_count":  317,
+                           "classified_by_sensor_map_count":  0,
+                           "classified_by_source_system_count":  0
+                       }
+}

@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-03-17T18:28:55.759924Z",
+  "database_state": {
+    "identity_total": 2640,
+    "identity_with_dn": 779,
+    "group_total": 418,
+    "dtic_identity_total": 1444,
+    "dtic_identity_with_dn": 779,
+    "dtic_service_accounts": 3,
+    "dtic_disabled_accounts": 122,
+    "dtic_bad_pwd_populated": 32,
+    "bracket_usernames": 0,
+    "bracket_dns": 0,
+    "bracket_groups": 0
+  },
+  "api_state": {
+    "dashboard_total_identities": 1462,
+    "dashboard_active_identities": 1382,
+    "identity_coverage_pct": 39.2,
+    "identity_ad_coverage_pct": 53.3,
+    "asset_coverage_pct": 89.5
+  },
+  "runtime": {
+    "backend_container_has_ldap3": true,
+    "ad_ldap_enabled": false
+  }
+}

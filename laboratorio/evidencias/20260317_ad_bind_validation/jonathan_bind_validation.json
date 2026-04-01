@@ -1,0 +1,31 @@
+{
+  "validated_at": "2026-03-17T18:03:22.010847Z",
+  "credential_label": "jonathan-moletta",
+  "accepted_bind_format": "jonathan-moletta@PPIRATINI.INTRA.RS.GOV.BR",
+  "rejected_bind_formats": [
+    "jonathan-moletta",
+    "PPIRATINI\\jonathan-moletta",
+    "INTRA\\jonathan-moletta",
+    "jonathan-moletta@INTRA.RS.GOV.BR"
+  ],
+  "targets_validated": [
+    "ppiratiniocidc01.ppiratini.intra.rs.gov.br:636",
+    "piratinipaedc01.ppiratini.intra.rs.gov.br:636",
+    "piratinipaedc02.ppiratini.intra.rs.gov.br:636",
+    "ppiratiniocidc01.ppiratini.intra.rs.gov.br:3269",
+    "ppiratiniocidc01.ppiratini.intra.rs.gov.br:389+StartTLS"
+  ],
+  "probe_summary": {
+    "user_search_ok": true,
+    "group_search_ok": true,
+    "sample_users": 3,
+    "sample_groups": 3
+  },
+  "sync_dry_run_summary": {
+    "users_seen": 779,
+    "groups_seen": 418,
+    "users_created": 779,
+    "groups_created": 418,
+    "dry_run": true
+  }
+}

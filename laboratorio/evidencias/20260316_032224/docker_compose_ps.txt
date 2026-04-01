@@ -1,0 +1,11 @@
+﻿NAME                                 STATUS                  PORTS
+xdr-platform-arq-worker-1            Up 2 hours              
+xdr-platform-backend-1               Up 2 hours              0.0.0.0:8099->8080/tcp, [::]:8099->8080/tcp
+xdr-platform-data-prepper-1          Up 9 hours              0.0.0.0:2022-2024->2022-2024/tcp, [::]:2022-2024->2022-2024/tcp, 0.0.0.0:4900->4900/tcp, [::]:4900->4900/tcp
+xdr-platform-db-1                    Up 26 hours (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+xdr-platform-frontend-1              Up 13 hours             0.0.0.0:5173->5173/tcp, [::]:5173->5173/tcp
+xdr-platform-opensearch-1            Up 26 hours (healthy)   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+xdr-platform-redis-1                 Up 26 hours (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+xdr-platform-redpanda-1              Up 9 hours (healthy)    0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp, 0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+xdr-platform-telemetry-collector-1   Up 3 hours              0.0.0.0:2055->2055/udp, [::]:2055->2055/udp, 0.0.0.0:5514-5515->5514-5515/udp, [::]:5514-5515->5514-5515/udp
+xdr-platform-vector-edge-1           Up 9 hours              

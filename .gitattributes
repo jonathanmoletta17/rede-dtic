@@ -1,0 +1,19 @@
+# Handle line endings automatically for files detected as text
+# and leave binary files untouched.
+* text=auto
+
+# Force LF for shell scripts to remain compatible with Docker containers
+*.sh text eol=lf
+
+# Force CRLF for PowerShell scripts
+*.ps1 text eol=crlf
+
+# Standard text formats
+*.py text
+*.ts text
+*.tsx text
+*.json text
+*.yaml text
+*.yml text
+*.md text
+*.env* text

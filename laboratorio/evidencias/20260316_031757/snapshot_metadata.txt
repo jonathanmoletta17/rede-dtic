@@ -1,0 +1,6 @@
+﻿snapshot_timestamp=20260316_031757
+api_base=http://localhost:8099/api/v1
+environment=prod
+view=operational
+output_dir=laboratorio\evidencias\20260316_031757
+mode=read-only

@@ -1,0 +1,16 @@
+{
+  "executed_at": "2026-03-17T18:15:08.069319Z",
+  "tenant": "dtic",
+  "host": "ppiratiniocidc01.ppiratini.intra.rs.gov.br",
+  "port": 636,
+  "base_dn": "DC=PPIRATINI,DC=INTRA,DC=RS,DC=GOV,DC=BR",
+  "group_base_dn": "DC=PPIRATINI,DC=INTRA,DC=RS,DC=GOV,DC=BR",
+  "dry_run": false,
+  "users_seen": 779,
+  "users_created": 779,
+  "users_updated": 0,
+  "users_skipped": 0,
+  "groups_seen": 418,
+  "groups_created": 418,
+  "groups_updated": 0
+}

@@ -1,0 +1,30 @@
+{
+  "index_patterns": ["xdr-nsm-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "source_type": { "type": "keyword" },
+        "tenant": { "type": "keyword" },
+        "site": { "type": "keyword" },
+        "segment": { "type": "keyword" },
+        "asset_key": { "type": "keyword" },
+        "identity_key": { "type": "keyword" },
+        "sensor_id": { "type": "keyword" },
+        "collector_id": { "type": "keyword" },
+        "src_ip": { "type": "ip" },
+        "dst_ip": { "type": "ip" },
+        "src_port": { "type": "integer" },
+        "dst_port": { "type": "integer" },
+        "protocol": { "type": "keyword" },
+        "action": { "type": "keyword" },
+        "message": { "type": "text" }
+      }
+    }
+  },
+  "priority": 200
+}

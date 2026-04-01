@@ -1,0 +1,18 @@
+﻿{
+    "opensearch_reachable":  true,
+    "dataprepper_reachable":  true,
+    "ingest_enabled":  true,
+    "environment_scope":  "prod",
+    "online_window_minutes":  30,
+    "total_sources":  2,
+    "healthy_sources":  0,
+    "stale_sources":  0,
+    "offline_sources":  2,
+    "clock_skew_sources":  0,
+    "skew_alert_open_count":  0,
+    "legacy_hidden_count":  9,
+    "view_scope":  "operational",
+    "status_basis":  "heartbeat_last_seen_windows: healthy\u003c= 30m, stale\u003c= 90m, offline\u003e 90m; clock_skew_tolerance=120s",
+    "kpi_basis":  "online_assets_30m=asset_online_status(last_telemetry_at\u003c=30m); coverage_24h=assets_with_signal_24h/total_assets; source_quality=heartbeat_status+clock_skew_block",
+    "generated_at":  "2026-03-16T06:18:19.394662Z"
+}

@@ -1,0 +1,20 @@
+{
+  "validated_at": "2026-03-17T18:03:22.010867Z",
+  "credential_label": ".\\administrador",
+  "result": "no tested LDAP bind format succeeded",
+  "formats_tested": [
+    ".\\administrador",
+    "administrador",
+    "Administrator",
+    "PPIRATINI\\administrador",
+    "PPIRATINI\\Administrator",
+    "administrador@PPIRATINI.INTRA.RS.GOV.BR",
+    "Administrator@PPIRATINI.INTRA.RS.GOV.BR"
+  ],
+  "targets_validated": [
+    "ppiratiniocidc01.ppiratini.intra.rs.gov.br:636",
+    "piratinipaedc01.ppiratini.intra.rs.gov.br:636",
+    "piratinipaedc02.ppiratini.intra.rs.gov.br:636"
+  ],
+  "server_error": "invalidCredentials (data 52e)"
+}

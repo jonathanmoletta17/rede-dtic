@@ -1,0 +1,107 @@
+flow-pipeline:
+  source:
+    http:
+      path: "/flow"
+      port: 2021
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "flow"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-flow-telemetry"
+        bulk_size: 5
+
+zeek-pipeline:
+  source:
+    http:
+      path: "/zeek"
+      port: 2022
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "zeek"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-nsm-zeek"
+        bulk_size: 5
+
+suricata-pipeline:
+  source:
+    http:
+      path: "/suricata"
+      port: 2023
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "suricata"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-nsm-suricata"
+        bulk_size: 5
+
+endpoint-pipeline:
+  source:
+    http:
+      path: "/endpoint"
+      port: 2024
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "endpoint"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-endpoint-telemetry"
+        bulk_size: 5
+
+dhcp-pipeline:
+  source:
+    http:
+      path: "/dhcp"
+      port: 2025
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "dhcp"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-dhcp-telemetry"
+        bulk_size: 5
+
+dns-pipeline:
+  source:
+    http:
+      path: "/dns"
+      port: 2026
+  processor:
+    - add_entries:
+        entries:
+          - key: "source_type"
+            value: "dns"
+  sink:
+    - opensearch:
+        hosts:
+          - "http://opensearch:9200"
+        insecure: true
+        index: "xdr-dns-telemetry"
+        bulk_size: 5

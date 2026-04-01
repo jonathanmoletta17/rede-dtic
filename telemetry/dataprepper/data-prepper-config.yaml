@@ -1,0 +1,11 @@
+ssl: false
+metricRegistries:
+  - Prometheus
+
+processorShutdownTimeout: "30s"
+sinkShutdownTimeout: "30s"
+
+extensions:
+  health:
+    path: "/health"
+    port: 4900

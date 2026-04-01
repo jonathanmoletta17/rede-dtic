@@ -1,0 +1,314 @@
+services:
+  redpanda:
+    profiles: ["streaming"]
+    image: redpandadata/redpanda:v24.3.5
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=1G
+      - --reserve-memory=0M
+      - --check=false
+      - --node-id=0
+      - --kafka-addr=0.0.0.0:9092
+      - --advertise-kafka-addr=redpanda:9092
+      - --pandaproxy-addr=0.0.0.0:8082
+      - --advertise-pandaproxy-addr=redpanda:8082
+      - --rpc-addr=0.0.0.0:33145
+      - --advertise-rpc-addr=redpanda:33145
+    ports:
+      - "9092:9092"
+      - "8082:8082"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster info --brokers=localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  redpanda-init:
+    profiles: ["streaming"]
+    image: redpandadata/redpanda:v24.3.5
+    entrypoint: ["/bin/sh", "-c"]
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    environment:
+      REDPANDA_BOOTSTRAP_SERVERS: redpanda:9092
+    volumes:
+      - ./telemetry/redpanda/create-topics.sh:/scripts/create-topics.sh:ro
+    command: "sh /scripts/create-topics.sh"
+    restart: "no"
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_INITIAL_ADMIN_PASSWORD:-XdrTlm!7482#Qp}
+      OPENSEARCH_JAVA_OPTS: ${OPENSEARCH_JAVA_OPTS:--Xms1g -Xmx1g}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  data-prepper:
+    image: opensearchproject/data-prepper:2.9.0
+    restart: unless-stopped
+    entrypoint: ["/usr/share/data-prepper/bin/data-prepper"]
+    command:
+      - /usr/share/data-prepper/pipelines/pipelines.yaml
+      - /usr/share/data-prepper/config/data-prepper-config.yaml
+    ports:
+      - "4900:4900"
+      - "2022:2022"
+      - "2023:2023"
+      - "2024:2024"
+    volumes:
+      - ./telemetry/dataprepper/pipelines.yaml:/usr/share/data-prepper/pipelines/pipelines.yaml:ro
+      - ./telemetry/dataprepper/data-prepper-config.yaml:/usr/share/data-prepper/config/data-prepper-config.yaml:ro
+    depends_on:
+      opensearch:
+        condition: service_healthy
+
+  vector-edge:
+    image: timberio/vector:0.43.1-debian
+    restart: unless-stopped
+    command: ["--config", "/etc/vector/vector-edge.yaml"]
+    environment:
+      REDPANDA_BOOTSTRAP_SERVERS: redpanda:9092
+    volumes:
+      - ${VECTOR_EDGE_CONFIG_PATH:-./telemetry/vector/vector-edge.yaml}:/etc/vector/vector-edge.yaml:ro
+    depends_on:
+      data-prepper:
+        condition: service_started
+
+  telemetry-collector:
+    build:
+      context: ./telemetry/collectors
+      dockerfile: Dockerfile
+    command: python /app/main.py
+    env_file:
+      - .env
+    environment:
+      DATAPREPPER_BASE_URL: ${TELEMETRY_EDGE_BASE_URL:-http://vector-edge}
+      COLLECTOR_STATE_FILE: /state/collector-state.json
+      COLLECTOR_LOOP_INTERVAL_SECONDS: ${COLLECTOR_LOOP_INTERVAL_SECONDS:-15}
+      COLLECTOR_BATCH_SIZE: ${COLLECTOR_BATCH_SIZE:-1000}
+      COLLECTOR_MAX_LINES_PER_RUN: ${COLLECTOR_MAX_LINES_PER_RUN:-2000}
+      COLLECTOR_LOG_LEVEL: ${COLLECTOR_LOG_LEVEL:-INFO}
+      COLLECTOR_TIMEZONE: ${COLLECTOR_TIMEZONE:-America/Sao_Paulo}
+      COLLECTOR_ENVIRONMENT: ${COLLECTOR_ENVIRONMENT:-prod}
+      COLLECTOR_TENANT: ${COLLECTOR_TENANT:-}
+      COLLECTOR_SITE: ${COLLECTOR_SITE:-}
+      COLLECTOR_SEGMENT: ${COLLECTOR_SEGMENT:-}
+      COLLECTOR_ID: ${COLLECTOR_ID:-phase1-edge-collector}
+      DHCP_COLLECTOR_ENABLED: ${DHCP_COLLECTOR_ENABLED:-true}
+      DHCP_COLLECTOR_MODE: ${DHCP_COLLECTOR_MODE:-isc_dhcpd}
+      DHCP_COLLECTOR_PATHS: ${DHCP_COLLECTOR_PATHS:-/inputs/dhcp/*.log}
+      DHCP_COLLECTOR_SOURCE_SYSTEM: ${DHCP_COLLECTOR_SOURCE_SYSTEM:-dhcp-log}
+      DHCP_COLLECTOR_SENSOR_ID: ${DHCP_COLLECTOR_SENSOR_ID:-dhcp-edge-01}
+      DHCP_COLLECTOR_SERVER_IP: ${DHCP_COLLECTOR_SERVER_IP:-}
+      DHCP_COLLECTOR_RELAY_IP: ${DHCP_COLLECTOR_RELAY_IP:-}
+      DHCP_COLLECTOR_UDP_ENABLED: ${DHCP_COLLECTOR_UDP_ENABLED:-true}
+      DHCP_COLLECTOR_UDP_HOST: ${DHCP_COLLECTOR_UDP_HOST:-0.0.0.0}
+      DHCP_COLLECTOR_UDP_PORT: ${DHCP_COLLECTOR_UDP_PORT:-5514}
+      DNS_COLLECTOR_ENABLED: ${DNS_COLLECTOR_ENABLED:-true}
+      DNS_COLLECTOR_MODE: ${DNS_COLLECTOR_MODE:-bind_query}
+      DNS_COLLECTOR_PATHS: ${DNS_COLLECTOR_PATHS:-/inputs/dns/*.log}
+      DNS_COLLECTOR_SOURCE_SYSTEM: ${DNS_COLLECTOR_SOURCE_SYSTEM:-dns-log}
+      DNS_COLLECTOR_SENSOR_ID: ${DNS_COLLECTOR_SENSOR_ID:-dns-edge-01}
+      DNS_COLLECTOR_UDP_ENABLED: ${DNS_COLLECTOR_UDP_ENABLED:-true}
+      DNS_COLLECTOR_UDP_HOST: ${DNS_COLLECTOR_UDP_HOST:-0.0.0.0}
+      DNS_COLLECTOR_UDP_PORT: ${DNS_COLLECTOR_UDP_PORT:-5515}
+      FLOW_COLLECTOR_ENABLED: ${FLOW_COLLECTOR_ENABLED:-true}
+      FLOW_COLLECTOR_MODE: ${FLOW_COLLECTOR_MODE:-jsonl}
+      FLOW_COLLECTOR_PATHS: ${FLOW_COLLECTOR_PATHS:-/inputs/flow/*.jsonl}
+      FLOW_COLLECTOR_SOURCE_SYSTEM: ${FLOW_COLLECTOR_SOURCE_SYSTEM:-flow-jsonl}
+      FLOW_COLLECTOR_SENSOR_ID: ${FLOW_COLLECTOR_SENSOR_ID:-flow-edge-01}
+      FLOW_COLLECTOR_UDP_ENABLED: ${FLOW_COLLECTOR_UDP_ENABLED:-true}
+      FLOW_COLLECTOR_UDP_HOST: ${FLOW_COLLECTOR_UDP_HOST:-0.0.0.0}
+      FLOW_COLLECTOR_UDP_PORT: ${FLOW_COLLECTOR_UDP_PORT:-2055}
+    ports:
+      - "2055:2055/udp"
+      - "5514:5514/udp"
+      - "5515:5515/udp"
+    volumes:
+      - ./telemetry/collectors:/app
+      - ./telemetry/inputs:/inputs:ro
+      - telemetry_collector_state:/state
+    depends_on:
+      vector-edge:
+        condition: service_started
+    restart: unless-stopped
+
+  telemetry-replay:
+    profiles: ["simulators"]
+    build:
+      context: ./telemetry/replay
+      dockerfile: Dockerfile
+    command: python /app/main.py
+    env_file:
+      - .env
+    environment:
+      REPLAY_BACKEND_URL: ${REPLAY_BACKEND_URL:-http://backend:8080}
+      REPLAY_COLLECTOR_HOST: ${REPLAY_COLLECTOR_HOST:-telemetry-collector}
+      REPLAY_DHCP_PORT: ${REPLAY_DHCP_PORT:-5514}
+      REPLAY_DNS_PORT: ${REPLAY_DNS_PORT:-5515}
+      REPLAY_FLOW_PORT: ${REPLAY_FLOW_PORT:-2055}
+      REPLAY_BATCH_SIZE: ${REPLAY_BATCH_SIZE:-100}
+      REPLAY_MAX_ASSETS: ${REPLAY_MAX_ASSETS:-1000}
+      REPLAY_LOOP_INTERVAL_SECONDS: ${REPLAY_LOOP_INTERVAL_SECONDS:-10}
+      REPLAY_REFRESH_EVERY_CYCLES: ${REPLAY_REFRESH_EVERY_CYCLES:-6}
+      REPLAY_TIMEZONE: ${REPLAY_TIMEZONE:-America/Sao_Paulo}
+      REPLAY_LOG_LEVEL: ${REPLAY_LOG_LEVEL:-INFO}
+    depends_on:
+      backend:
+        condition: service_started
+      telemetry-collector:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-xdr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-xdr_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-xdr_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-xdr} -d ${POSTGRES_DB:-xdr_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --log-level info
+    ports:
+      - "8099:8080"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+      - .env.ad-temporary
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      POSTGRES_HOST: db
+      DATABASE_URL: postgresql+asyncpg://xdr:xdr_pass@db:5432/xdr_db
+      OPENSEARCH_URL: http://opensearch:9200
+      DATAPREPPER_HEALTH_URL: http://data-prepper:4900/list
+      SCAN_ENGINE_ENABLED: "true"
+      SCAN_EXECUTOR_MODE: "external"
+      SCAN_DISCOVERY_BACKEND: "ping"
+      SCAN_ALLOWED_TARGETS: ${SCAN_ALLOWED_TARGETS:-10.72.0.0/16}
+      SCAN_MAINTENANCE_WINDOW_UTC: ${SCAN_MAINTENANCE_WINDOW_UTC:-}
+      SCAN_RATE_LIMIT_PER_HOUR: ${SCAN_RATE_LIMIT_PER_HOUR:-6}
+      SCAN_MAX_TARGET_HOSTS: ${SCAN_MAX_TARGET_HOSTS:-1024}
+      TELEMETRY_INGEST_ENABLED: "true"
+      TELEMETRY_INGEST_INTERVAL_SECONDS: ${TELEMETRY_INGEST_INTERVAL_SECONDS:-15}
+      TELEMETRY_INGEST_BATCH_SIZE: ${TELEMETRY_INGEST_BATCH_SIZE:-1000}
+      OBSERVATION_INGEST_ENABLED: "true"
+      OBSERVATION_INGEST_INTERVAL_SECONDS: ${OBSERVATION_INGEST_INTERVAL_SECONDS:-15}
+      OBSERVATION_INGEST_BATCH_SIZE: ${OBSERVATION_INGEST_BATCH_SIZE:-1000}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    restart: unless-stopped
+
+  arq-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: arq app.workers.arq_worker.WorkerSettings
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+      - .env.ad-temporary
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      POSTGRES_HOST: db
+      DATABASE_URL: postgresql+asyncpg://xdr:xdr_pass@db:5432/xdr_db
+      OPENSEARCH_URL: http://opensearch:9200
+      SCAN_ENGINE_ENABLED: "true"
+      SCAN_EXECUTOR_MODE: "external"
+      SCAN_DISCOVERY_BACKEND: "ping"
+      SCAN_ALLOWED_TARGETS: ${SCAN_ALLOWED_TARGETS:-10.72.0.0/16}
+      SCAN_MAINTENANCE_WINDOW_UTC: ${SCAN_MAINTENANCE_WINDOW_UTC:-}
+      SCAN_RATE_LIMIT_PER_HOUR: ${SCAN_RATE_LIMIT_PER_HOUR:-6}
+      SCAN_MAX_TARGET_HOSTS: ${SCAN_MAX_TARGET_HOSTS:-1024}
+      TELEMETRY_INGEST_ENABLED: "true"
+      TELEMETRY_INGEST_INTERVAL_SECONDS: ${TELEMETRY_INGEST_INTERVAL_SECONDS:-15}
+      TELEMETRY_INGEST_BATCH_SIZE: ${TELEMETRY_INGEST_BATCH_SIZE:-1000}
+      OBSERVATION_INGEST_ENABLED: "true"
+      OBSERVATION_INGEST_INTERVAL_SECONDS: ${OBSERVATION_INGEST_INTERVAL_SECONDS:-15}
+      OBSERVATION_INGEST_BATCH_SIZE: ${OBSERVATION_INGEST_BATCH_SIZE:-1000}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8080
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  redpanda_data:
+  postgres_data:
+  redis_data:
+  opensearch_data:
+  telemetry_collector_state:

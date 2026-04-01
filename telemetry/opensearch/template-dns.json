@@ -1,0 +1,45 @@
+{
+  "index_patterns": ["xdr-dns-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "source_type": { "type": "keyword" },
+        "tenant": { "type": "keyword" },
+        "site": { "type": "keyword" },
+        "segment": { "type": "keyword" },
+        "sensor_id": { "type": "keyword" },
+        "collector_id": { "type": "keyword" },
+        "source": {
+          "properties": {
+            "ip": { "type": "ip" }
+          }
+        },
+        "dns": {
+          "properties": {
+            "question": {
+              "properties": {
+                "name": { "type": "keyword" },
+                "type": { "type": "keyword" }
+              }
+            },
+            "response_code": { "type": "keyword" },
+            "answers": {
+              "type": "nested",
+              "properties": {
+                "data": { "type": "keyword" },
+                "type": { "type": "keyword" },
+                "ttl": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "priority": 200
+}

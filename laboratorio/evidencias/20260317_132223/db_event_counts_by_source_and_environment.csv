@@ -1,0 +1,6 @@
+﻿source,environment,total_events,total_events_24h,distinct_assets_24h,last_event_at
+endpoint,prod,2,0,0,2026-03-15 04:21:34+00
+flow,lab,20346,0,0,2026-03-15 13:24:48+00
+flow,prod,723,0,0,2026-03-15 22:33:53.770005+00
+suricata,prod,3,0,0,2026-03-15 04:48:27+00
+zeek,prod,1,0,0,2026-03-15 04:21:34+00

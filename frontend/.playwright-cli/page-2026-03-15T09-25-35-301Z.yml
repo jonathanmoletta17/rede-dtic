@@ -1,0 +1,206 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e9]:
+        - heading "XDR Platform" [level=1] [ref=e10]
+        - text: Unified Security
+    - navigation [ref=e11]:
+      - link "Command Center" [ref=e12] [cursor=pointer]:
+        - /url: /
+        - img [ref=e13]
+        - text: Command Center
+      - link "Assets" [ref=e18] [cursor=pointer]:
+        - /url: /assets
+        - img [ref=e19]
+        - text: Assets
+      - link "Identidades" [ref=e21] [cursor=pointer]:
+        - /url: /identities
+        - img [ref=e22]
+        - text: Identidades
+      - link "SOC Console" [ref=e27] [cursor=pointer]:
+        - /url: /alerts
+        - img [ref=e28]
+        - text: SOC Console
+      - link "Correlação" [ref=e30] [cursor=pointer]:
+        - /url: /correlation
+        - img [ref=e31]
+        - text: Correlação
+      - link "Telemetria" [ref=e34] [cursor=pointer]:
+        - /url: /telemetry
+        - img [ref=e35]
+        - text: Telemetria
+      - link "Busca Global" [ref=e37] [cursor=pointer]:
+        - /url: /search
+        - img [ref=e38]
+        - text: Busca Global
+    - generic [ref=e41]: XDR Platform v1.0 — DTIC
+  - main [ref=e42]:
+    - generic [ref=e44]:
+      - heading "Telemetria" [level=1] [ref=e220]:
+        - img [ref=e221]
+        - text: Telemetria
+      - generic [ref=e48]:
+        - paragraph [ref=e223]: Saude de coletores e pipelines OpenSearch/Data Prepper
+        - generic [ref=e224]:
+          - generic [ref=e225]: Escopo
+          - combobox [ref=e226]:
+            - option "Prod"
+            - option "Lab" [selected]
+            - option "All"
+      - paragraph [ref=e227]: "Ambiente: LAB - Ultima atualizacao: 15/03/2026, 06:25:33 - Ultimo ingest: 15/03/2026, 06:25:10"
+      - generic [ref=e228]:
+        - generic [ref=e229]:
+          - img [ref=e230]
+          - generic [ref=e234]:
+            - paragraph [ref=e235]: OK
+            - paragraph [ref=e236]: OpenSearch
+        - generic [ref=e237]:
+          - img [ref=e238]
+          - generic [ref=e242]:
+            - paragraph [ref=e243]: OK
+            - paragraph [ref=e244]: Data Prepper
+        - generic [ref=e245]:
+          - img [ref=e246]
+          - generic [ref=e247]:
+            - paragraph [ref=e248]: "6"
+            - paragraph [ref=e249]: Sources
+        - generic [ref=e250]:
+          - img [ref=e251]
+          - generic [ref=e252]:
+            - paragraph [ref=e253]: "6"
+            - paragraph [ref=e254]: Healthy
+        - generic [ref=e255]:
+          - img [ref=e256]
+          - generic [ref=e257]:
+            - paragraph [ref=e258]: "0"
+            - paragraph [ref=e259]: Stale
+        - generic [ref=e260]:
+          - img [ref=e261]
+          - generic [ref=e262]:
+            - paragraph [ref=e263]: "0"
+            - paragraph [ref=e264]: Offline
+      - generic [ref=e265]:
+        - generic [ref=e266]:
+          - heading "Cobertura Telemetrica (24h, LAB)" [level=2] [ref=e267]:
+            - img [ref=e268]
+            - text: Cobertura Telemetrica (24h, LAB)
+          - generic [ref=e272]: 0.1%
+        - paragraph [ref=e273]: 1 de 830 ativos com sinal nas ultimas 24h.
+        - generic [ref=e277]:
+          - paragraph [ref=e278]: unknown
+          - paragraph [ref=e279]: 1/830 - 0.1%
+      - generic [ref=e280]:
+        - generic [ref=e281]:
+          - heading "Pipeline Metrics" [level=2] [ref=e282]
+          - paragraph [ref=e283]: ciclo = ultimo tick | total = historico acumulado | created = eventos novos | duplicates = ja vistos.
+          - generic [ref=e284]:
+            - generic [ref=e285]:
+              - generic [ref=e286]:
+                - generic [ref=e287]: endpoint
+                - generic [ref=e288]: 1s lag
+              - paragraph [ref=e289]: xdr-endpoint-*
+              - paragraph [ref=e290]: "ciclo: read=0 parsed=0 created=0 duplicates=0 dropped=0 error=0"
+              - paragraph [ref=e291]: "total: read=2 parsed=2 created=0 duplicates=0 dropped=0 error=8"
+              - paragraph [ref=e292]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e293]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e294]:
+              - generic [ref=e295]:
+                - generic [ref=e296]: flow
+                - generic [ref=e297]: 807s lag
+              - paragraph [ref=e298]: xdr-flow-*
+              - paragraph [ref=e299]: "ciclo: read=3 parsed=3 created=0 duplicates=3 dropped=0 error=0"
+              - paragraph [ref=e300]: "total: read=47 parsed=47 created=3 duplicates=42 dropped=0 error=6"
+              - paragraph [ref=e301]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e302]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e303]:
+              - generic [ref=e304]:
+                - generic [ref=e305]: obs_dhcp
+                - generic [ref=e306]: 807s lag
+              - paragraph [ref=e307]: xdr-dhcp-*
+              - paragraph [ref=e308]: "ciclo: read=3 parsed=3 created=0 duplicates=3 dropped=0 error=0"
+              - paragraph [ref=e309]: "total: read=48 parsed=48 created=5 duplicates=43 dropped=0 error=0"
+              - paragraph [ref=e310]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e311]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e312]:
+              - generic [ref=e313]:
+                - generic [ref=e314]: obs_dns
+                - generic [ref=e315]: 807s lag
+              - paragraph [ref=e316]: xdr-dns-*
+              - paragraph [ref=e317]: "ciclo: read=3 parsed=3 created=0 duplicates=3 dropped=0 error=0"
+              - paragraph [ref=e318]: "total: read=48 parsed=48 created=5 duplicates=43 dropped=0 error=0"
+              - paragraph [ref=e319]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e320]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e321]:
+              - generic [ref=e322]:
+                - generic [ref=e323]: obs_flow
+                - generic [ref=e324]: 807s lag
+              - paragraph [ref=e325]: xdr-flow-*
+              - paragraph [ref=e326]: "ciclo: read=3 parsed=3 created=0 duplicates=3 dropped=0 error=0"
+              - paragraph [ref=e327]: "total: read=48 parsed=48 created=5 duplicates=22 dropped=0 error=7"
+              - paragraph [ref=e328]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e329]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e330]:
+              - generic [ref=e331]:
+                - generic [ref=e332]: suricata
+                - generic [ref=e333]: 1s lag
+              - paragraph [ref=e334]: xdr-nsm-*
+              - paragraph [ref=e335]: "ciclo: read=0 parsed=0 created=0 duplicates=0 dropped=0 error=0"
+              - paragraph [ref=e336]: "total: read=119 parsed=119 created=0 duplicates=0 dropped=0 error=10"
+              - paragraph [ref=e337]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e338]: last_ingest=15/03/2026, 06:25:10
+            - generic [ref=e339]:
+              - generic [ref=e340]:
+                - generic [ref=e341]: zeek
+                - generic [ref=e342]: 1s lag
+              - paragraph [ref=e343]: xdr-nsm-*
+              - paragraph [ref=e344]: "ciclo: read=0 parsed=0 created=0 duplicates=0 dropped=0 error=0"
+              - paragraph [ref=e345]: "total: read=1 parsed=1 created=0 duplicates=0 dropped=0 error=10"
+              - paragraph [ref=e346]: last_success=15/03/2026, 06:25:10
+              - paragraph [ref=e347]: last_ingest=15/03/2026, 06:25:10
+        - generic [ref=e348]:
+          - heading "Source Heartbeats" [level=2] [ref=e349]
+          - paragraph [ref=e350]: "heartbeat_last_seen_windows: healthy<= 30m, stale<= 90m, offline> 90m"
+          - generic [ref=e351]:
+            - generic [ref=e352]:
+              - generic [ref=e353]:
+                - generic [ref=e354]: codex-e2e-v2-dns-01
+                - generic [ref=e355]: healthy
+              - paragraph [ref=e356]: dns | tenant=dtic | segment=validation
+              - paragraph [ref=e357]: last_seen=15/03/2026, 06:11:44
+              - paragraph [ref=e358]: lag=829s
+            - generic [ref=e359]:
+              - generic [ref=e360]:
+                - generic [ref=e361]: codex-e2e-v2-dhcp-01
+                - generic [ref=e362]: healthy
+              - paragraph [ref=e363]: dhcp | tenant=dtic | segment=validation
+              - paragraph [ref=e364]: last_seen=15/03/2026, 06:11:44
+              - paragraph [ref=e365]: lag=829s
+            - generic [ref=e366]:
+              - generic [ref=e367]:
+                - generic [ref=e368]: codex-e2e-v2-flow-01
+                - generic [ref=e369]: healthy
+              - paragraph [ref=e370]: flow | tenant=dtic | segment=validation
+              - paragraph [ref=e371]: last_seen=15/03/2026, 06:11:44
+              - paragraph [ref=e372]: lag=829s
+            - generic [ref=e373]:
+              - generic [ref=e374]:
+                - generic [ref=e375]: codex-e2e-dns-01
+                - generic [ref=e376]: healthy
+              - paragraph [ref=e377]: dns | tenant=dtic | segment=validation
+              - paragraph [ref=e378]: last_seen=15/03/2026, 06:09:15
+              - paragraph [ref=e379]: lag=978s
+            - generic [ref=e380]:
+              - generic [ref=e381]:
+                - generic [ref=e382]: codex-e2e-dhcp-01
+                - generic [ref=e383]: healthy
+              - paragraph [ref=e384]: dhcp | tenant=dtic | segment=validation
+              - paragraph [ref=e385]: last_seen=15/03/2026, 06:09:15
+              - paragraph [ref=e386]: lag=978s
+            - generic [ref=e387]:
+              - generic [ref=e388]:
+                - generic [ref=e389]: codex-e2e-flow-01
+                - generic [ref=e390]: healthy
+              - paragraph [ref=e391]: flow | tenant=dtic | segment=validation
+              - paragraph [ref=e392]: last_seen=15/03/2026, 06:09:15
+              - paragraph [ref=e393]: lag=978s

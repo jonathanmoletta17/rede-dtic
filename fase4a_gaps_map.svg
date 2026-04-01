@@ -1,0 +1,147 @@
+<svg width="100%" viewBox="0 0 680 580">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Title row -->
+<text class="th" x="340" y="24" text-anchor="middle">Fase 4-A — 8 gaps identificados</text>
+
+<!-- COLUMN HEADERS -->
+<rect x="55" y="38" width="180" height="28" rx="6" class="c-red" stroke-width="0.5"/>
+<text class="th" x="145" y="52" text-anchor="middle" dominant-baseline="central">🔴 Crítico (vai quebrar)</text>
+
+<rect x="255" y="38" width="180" height="28" rx="6" class="c-amber" stroke-width="0.5"/>
+<text class="th" x="345" y="52" text-anchor="middle" dominant-baseline="central">🟡 Atenção (degradação)</text>
+
+<rect x="455" y="38" width="180" height="28" rx="6" class="c-teal" stroke-width="0.5"/>
+<text class="th" x="545" y="52" text-anchor="middle" dominant-baseline="central">✅ Correto no plano</text>
+
+<!-- ===== CRITICAL GAPS ===== -->
+
+<!-- Gap 1: Session leak -->
+<g class="node c-red" onclick="sendPrompt('Como implementar corretamente a sessão de banco dentro dos ticks do APScheduler no XDR? Cada tick precisa de async with AsyncSessionLocal().')">
+  <rect x="55" y="82" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="145" y="102" text-anchor="middle" dominant-baseline="central">Gap 1 — DB Session</text>
+  <text class="ts" x="145" y="119" text-anchor="middle" dominant-baseline="central">APScheduler ticks precisam</text>
+  <text class="ts" x="145" y="134" text-anchor="middle" dominant-baseline="central">criar/fechar própria sessão</text>
+</g>
+
+<!-- Gap 2: arq pool -->
+<g class="node c-red" onclick="sendPrompt('Como implementar o startup/shutdown hook do arq worker para criar um pool de DB próprio com create_async_engine no XDR?')">
+  <rect x="55" y="162" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="145" y="182" text-anchor="middle" dominant-baseline="central">Gap 2 — arq DB Pool</text>
+  <text class="ts" x="145" y="199" text-anchor="middle" dominant-baseline="central">Processo separado não herda</text>
+  <text class="ts" x="145" y="214" text-anchor="middle" dominant-baseline="central">pool do FastAPI</text>
+</g>
+
+<!-- Gap 3: migration plain text -->
+<g class="node c-red" onclick="sendPrompt('Como criar a migration Alembic para encriptar as 3 credenciais em texto plano existentes no banco XDR e renomear a coluna para password_encrypted?')">
+  <rect x="55" y="242" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="145" y="262" text-anchor="middle" dominant-baseline="central">Gap 3 — Migration Cripto</text>
+  <text class="ts" x="145" y="279" text-anchor="middle" dominant-baseline="central">3 credenciais em texto plano</text>
+  <text class="ts" x="145" y="294" text-anchor="middle" dominant-baseline="central">não foram consideradas</text>
+</g>
+
+<!-- Gap 4: API expõe senha -->
+<g class="node c-red" onclick="sendPrompt('O endpoint de credenciais do XDR NUNCA deve retornar senha. Como estruturar CredentialResponse sem campo password e garantir que decriptação só ocorra no worker interno?')">
+  <rect x="55" y="322" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="145" y="342" text-anchor="middle" dominant-baseline="central">Gap 4 — Senha na API</text>
+  <text class="ts" x="145" y="359" text-anchor="middle" dominant-baseline="central">Plano diz "decriptar ao</text>
+  <text class="ts" x="145" y="374" text-anchor="middle" dominant-baseline="central">retornar" — risco crítico</text>
+</g>
+
+<!-- Gap 5: scheduler overlap -->
+<g class="node c-red" onclick="sendPrompt('Como configurar max_instances=1 e coalesce=True no APScheduler para evitar que ticks do XDR rodem em paralelo se demorarem mais de 60s?')">
+  <rect x="55" y="402" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="145" y="422" text-anchor="middle" dominant-baseline="central">Gap 5 — Tick Overlap</text>
+  <text class="ts" x="145" y="439" text-anchor="middle" dominant-baseline="central">Tick lento + tick rápido</text>
+  <text class="ts" x="145" y="454" text-anchor="middle" dominant-baseline="central">→ condição de corrida</text>
+</g>
+
+<!-- ===== ATTENTION ===== -->
+
+<!-- Gap 6: docker-compose -->
+<g class="node c-amber" onclick="sendPrompt('Como adicionar o serviço arq-worker no docker-compose.yml do XDR com as variáveis de ambiente corretas?')">
+  <rect x="255" y="82" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="345" y="102" text-anchor="middle" dominant-baseline="central">Gap 6 — docker-compose</text>
+  <text class="ts" x="345" y="119" text-anchor="middle" dominant-baseline="central">Serviço arq-worker</text>
+  <text class="ts" x="345" y="134" text-anchor="middle" dominant-baseline="central">não incluído no plano</text>
+</g>
+
+<!-- Gap 7: .env -->
+<g class="node c-amber" onclick="sendPrompt('Qual o comando para gerar a CREDENTIAL_ENCRYPTION_KEY Fernet? Como documentar no .env.example do XDR?')">
+  <rect x="255" y="162" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="345" y="182" text-anchor="middle" dominant-baseline="central">Gap 7 — .env.example</text>
+  <text class="ts" x="345" y="199" text-anchor="middle" dominant-baseline="central">CREDENTIAL_ENCRYPTION_KEY</text>
+  <text class="ts" x="345" y="214" text-anchor="middle" dominant-baseline="central">sem instrução de geração</text>
+</g>
+
+<!-- Gap 8: testes insuficientes -->
+<g class="node c-amber" onclick="sendPrompt('Quais testes faltam na Fase 4-A do XDR? Cobrir: tick failure, overlap prevention, encrypt idempotent, API sem senha, arq startup pool.')">
+  <rect x="255" y="242" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="345" y="262" text-anchor="middle" dominant-baseline="central">Gap 8 — Testes</text>
+  <text class="ts" x="345" y="279" text-anchor="middle" dominant-baseline="central">4 testes para 5 módulos</text>
+  <text class="ts" x="345" y="294" text-anchor="middle" dominant-baseline="central">Cenários de falha ausentes</text>
+</g>
+
+<!-- Atenção asyncpg -->
+<g class="node c-amber" onclick="sendPrompt('Como verificar se o DATABASE_URL do XDR usa postgresql+asyncpg:// e não psycopg2? Qual o impacto de usar driver síncrono com APScheduler async?')">
+  <rect x="255" y="322" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="345" y="342" text-anchor="middle" dominant-baseline="central">Atenção — asyncpg</text>
+  <text class="ts" x="345" y="359" text-anchor="middle" dominant-baseline="central">Verificar driver async</text>
+  <text class="ts" x="345" y="374" text-anchor="middle" dominant-baseline="central">postgresql+asyncpg://</text>
+</g>
+
+<!-- Atenção arq_job_id -->
+<g class="node c-amber" onclick="sendPrompt('Como adicionar arq_job_id ao model ScanJob e salvar o ID retornado pelo arq.enqueue_job() para tracking no endpoint GET /scans/{id}?')">
+  <rect x="255" y="402" width="180" height="66" rx="8" stroke-width="0.5"/>
+  <text class="th" x="345" y="422" text-anchor="middle" dominant-baseline="central">Atenção — arq_job_id</text>
+  <text class="ts" x="345" y="439" text-anchor="middle" dominant-baseline="central">GET /scans/{id} não consegue</text>
+  <text class="ts" x="345" y="454" text-anchor="middle" dominant-baseline="central">rastrear sem job_id</text>
+</g>
+
+<!-- ===== CORRECT ===== -->
+
+<g class="node c-teal" onclick="sendPrompt('O arq com Redis já existente é a escolha certa para jobs pesados no XDR. Como configurar o WorkerSettings?')">
+  <rect x="455" y="82" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="102" text-anchor="middle" dominant-baseline="central">arq + Redis existente</text>
+  <text class="ts" x="545" y="117" text-anchor="middle" dominant-baseline="central">Decisão correta</text>
+</g>
+
+<g class="node c-teal" onclick="sendPrompt('O APScheduler dentro do FastAPI lifespan para ticks leves é correto. Como configurar o AsyncIOScheduler?')">
+  <rect x="455" y="148" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="168" text-anchor="middle" dominant-baseline="central">APScheduler no lifespan</text>
+  <text class="ts" x="545" y="183" text-anchor="middle" dominant-baseline="central">Decisão correta</text>
+</g>
+
+<g class="node c-teal" onclick="sendPrompt('Fernet com CREDENTIAL_ENCRYPTION_KEY em env var é o padrão correto. Como estruturar o security.py?')">
+  <rect x="455" y="214" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="234" text-anchor="middle" dominant-baseline="central">Fernet via env var</text>
+  <text class="ts" x="545" y="249" text-anchor="middle" dominant-baseline="central">Decisão correta</text>
+</g>
+
+<g class="node c-teal" onclick="sendPrompt('Placeholder jobs no arq para esta fase são corretos. Como estruturar run_scan_job, run_glpi_sync e run_ldap_sync como placeholders?')">
+  <rect x="455" y="280" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="300" text-anchor="middle" dominant-baseline="central">Placeholder jobs arq</text>
+  <text class="ts" x="545" y="315" text-anchor="middle" dominant-baseline="central">Correto para esta fase</text>
+</g>
+
+<g class="node c-teal" onclick="sendPrompt('Startup e shutdown hooks no arq worker são necessários. Além do pool de DB, o que mais deve ser inicializado no startup?')">
+  <rect x="455" y="346" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="366" text-anchor="middle" dominant-baseline="central">startup/shutdown arq</text>
+  <text class="ts" x="545" y="381" text-anchor="middle" dominant-baseline="central">Mencionado — correto</text>
+</g>
+
+<g class="node c-teal" onclick="sendPrompt('A separação de scans.py como novo módulo de API é correta. Quais os schemas Pydantic para ScanJobCreate e ScanJobResponse?')">
+  <rect x="455" y="412" width="180" height="52" rx="8" stroke-width="0.5"/>
+  <text class="th" x="545" y="432" text-anchor="middle" dominant-baseline="central">scans.py separado</text>
+  <text class="ts" x="545" y="447" text-anchor="middle" dominant-baseline="central">Arquitetura correta</text>
+</g>
+
+<!-- Summary bar -->
+<rect x="55" y="500" width="560" height="50" rx="8" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="335" y="520" text-anchor="middle" dominant-baseline="central">Conclusão: 5 gaps críticos · 5 pontos de atenção · 6 decisões corretas</text>
+<text class="ts" x="335" y="538" text-anchor="middle" dominant-baseline="central">Corrigir os 5 críticos antes de iniciar a implementação — todos têm solução simples e definida</text>
+</svg>

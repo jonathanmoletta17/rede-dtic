@@ -1,0 +1,12 @@
+﻿id,environment,tenant,match_type,match_value,site,segment,priority,is_active
+2,prod,dtic,sensor_id,dhcp-prod-edge-01,core,core,10,t
+3,prod,dtic,sensor_id,dns-prod-edge-01,core,core,10,t
+1,prod,dtic,sensor_id,flow-prod-edge-01,core,core,10,t
+5,prod,dtic,source_system,prod-dhcp-syslog,core,core,20,t
+6,prod,dtic,source_system,prod-dns-syslog,core,core,20,t
+4,prod,dtic,source_system,prod-flow-netflow,core,core,20,t
+7,prod,dtic,cidr,10.72.0.0/16,core,core,50,t
+8,prod,dtic,cidr,10.73.0.0/16,core,core,50,t
+9,prod,dtic,cidr,10.74.0.0/16,core,core,50,t
+10,prod,dtic,cidr,10.75.0.0/16,core,core,50,t
+11,lab,dtic,sensor_id,temp-test-sensor,lab,lab,98,f

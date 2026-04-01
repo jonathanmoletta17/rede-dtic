@@ -1,0 +1,12 @@
+[
+  {
+    "source_type": "auth",
+    "source_system": "manual_final",
+    "observed_at": "2026-04-01T10:00:00Z",
+    "username": "suporte.final",
+    "auth_event_type": "account_locked",
+    "reason": "Test lockout",
+    "tenant": "dtic",
+    "ip_address": "1.1.1.1"
+  }
+]

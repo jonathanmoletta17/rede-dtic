@@ -1,0 +1,2 @@
+ID,Date,Time,Description,IP Address,Host Name,MAC Address,User Name,TransactionID,QResult,Probationtime,CorrelationID,DHCID,VendorClass(Hex),VendorClass(ASCII),UserClass(Hex),UserClass(ASCII),RelayAgentInformation,DnsRegError
+10,03/15/26,06:32:10,Assign,10.72.28.91,ws-sc-pp-391603,001122334455,,,,,,,,,,,,

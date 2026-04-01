@@ -1,0 +1,5 @@
+{
+  "executed_at": "2026-03-18T01:44:47.876891+00:00",
+  "status": "error",
+  "message": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.DeadlockDetectedError'>: deadlock detected\nDETAIL:  Process 50961 waits for ShareLock on transaction 536903; blocked by process 47568.\nProcess 47568 waits for ShareLock on transaction 537028; blocked by process 50961.\nHINT:  See server log for query details.\n[SQL: UPDATE xdr_asset_collection_state SET asset_id=$1::INTEGER, protocol=$2::VARCHAR, eligibility_status=$3::VARCHAR, credential_profile_id=$4::INTEGER, next_retry_at=$5::TIMESTAMP WITH TIME ZONE, poll_interval_seconds=$6::INTEGER, last_error=$7::VARCHAR, updated_at=now() WHERE xdr_asset_collection_state.id = $8::INTEGER]\n[parameters: (20830, 'snmp', 'ready', 4, datetime.datetime(2026, 3, 18, 1, 44, 46, 871419, tzinfo=datetime.timezone.utc), 86400, None, 36)]\n(Background on this error at: https://sqlalche.me/e/20/dbapi)"
+}

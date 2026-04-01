@@ -1,0 +1,38 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e7]
+      - generic [ref=e9]:
+        - heading "XDR Platform" [level=1] [ref=e10]
+        - text: Unified Security
+    - navigation [ref=e11]:
+      - link "Command Center" [ref=e12] [cursor=pointer]:
+        - /url: /
+        - img [ref=e13]
+        - text: Command Center
+      - link "Assets" [ref=e18] [cursor=pointer]:
+        - /url: /assets
+        - img [ref=e19]
+        - text: Assets
+      - link "Identidades" [ref=e21] [cursor=pointer]:
+        - /url: /identities
+        - img [ref=e22]
+        - text: Identidades
+      - link "SOC Console" [ref=e27] [cursor=pointer]:
+        - /url: /alerts
+        - img [ref=e28]
+        - text: SOC Console
+      - link "Correlação" [ref=e30] [cursor=pointer]:
+        - /url: /correlation
+        - img [ref=e31]
+        - text: Correlação
+      - link "Telemetria" [ref=e34] [cursor=pointer]:
+        - /url: /telemetry
+        - img [ref=e35]
+        - text: Telemetria
+      - link "Busca Global" [ref=e37] [cursor=pointer]:
+        - /url: /search
+        - img [ref=e38]
+        - text: Busca Global
+    - generic [ref=e41]: XDR Platform v1.0 — DTIC
+  - main [ref=e42]
